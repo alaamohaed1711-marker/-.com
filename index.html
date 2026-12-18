@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مطعم الأصدقاء | كشري وكريبات وسندوتشات</title>
+  <meta name="description" content="مطعم الأصدقاء للكشري والكريبات والسندوتشات. شوف المنيو واطلب دلوقتي بالتليفون أو واتساب.">
+  <meta name="theme-color" content="#0f0f0f">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+    body {
+      padding: 0;
+      margin: 0;
+      background-color: #121212;
+      color: #FFFFFF;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #0f0f0f;
+      border-bottom: 1px solid #2a2a2a;
+      width: 100%;
+      padding: 12px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    .nav-links {
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      gap: 40px;
+      flex: 1;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navbar a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .navbar a:hover {
+      color: #FACC15;
+    }
+    .order-btn {
+      background-color: #FACC15;
+      color: #0f0f0f !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .order-btn:hover {
+      background-color: #eab308;
+    }
+    .wa-btn {
+      background-color: #25D366;
+      color: #0f0f0f !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .wa-btn:hover {
+      background-color: #1ebe5a;
+      color: #0f0f0f !important;
+    }
+    .header {
+      background-color: #171717;
+      width: 100%;
+      padding: 35px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #FACC15;
+    }
+    .name {
+      color: #FACC15;
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .subtitle {
+      color: #FFFFFF;
+      font-size: 16px;
+    }
+    .body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .section-title {
+      color: #FACC15;
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+      margin: 0 0 10px 0;
+    }
+    .price-note {
+      text-align: center;
+      color: #bdbdbd;
+      font-size: 15px;
+      margin: 0 0 30px 0;
+    }
+    .price-note a {
+      color: #FACC15;
+      text-decoration: none;
+      font-weight: bold;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+    .category {
+      margin-bottom: 45px;
+    }
+    .category-title {
+      color: #FFFFFF;
+      font-size: 21px;
+      font-weight: bold;
+      text-align: center;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .category-title::before,
+    .category-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #2a2a2a;
+    }
+    .box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .cont {
+      background-color: #171717;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: 280px;
+      height: 285px;
+      border-radius: 12px;
+      border: 2px solid #FACC15;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+    .cont:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.15);
+    }
+    .cont img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      background-color: #FFFFFF;
+      display: block;
+    }
+    .item-title {
+      padding: 12px 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #FACC15;
+      width: 100%;
+    }
+    .footer {
+      background-color: #0f0f0f;
+      border-top: 1px solid #2a2a2a;
+      padding: 40px 20px 25px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .contact-cards {
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .contact-card {
+      background-color: #171717;
+      border: 1px solid #FACC15;
+      border-radius: 10px;
+      padding: 16px 25px;
+      min-width: 240px;
+    }
+    .contact-label {
+      color: #FACC15;
+      font-size: 15px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .contact-value {
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: bold;
+      direction: ltr;
+      display: block;
+      text-decoration: none;
+    }
+    .contact-text {
+      color: #FFFFFF;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .manager-badge {
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: #0f0f0f;
+      font-weight: bold;
+      padding: 8px 24px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .credit {
+      display: block;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #bdbdbd;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 10px 12px;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+      .navbar a {
+        font-size: 14px;
+      }
+      .order-btn,
+      .wa-btn {
+        padding: 7px 10px;
+      }
+      .name {
+        font-size: 26px;
+      }
+      .cont {
+        width: 100%;
+        max-width: 340px;
+      }
+      .contact-card {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#menu">المنيو</a>
+      <a href="#follow">تواصل معنا</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/201023124454" target="_blank" rel="noopener" class="wa-btn">واتساب</a>
+      <a href="tel:01023124454" class="order-btn">اطلب الآن</a>
+    </div>
+  </nav>
+
+  <header class="header" id="home">
+    <img src="https://scontent.fcai19-12.fna.fbcdn.net/v/t39.30808-6/939705029_122097634725590791_9221983469303636613_n.jpg?stp=dst-jpg_tt6&cstp=mx512x512&ctp=s512x512&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=IhPfUJSdD0sQ7kNvwF80nIn&_nc_oc=Adpa3DwDmLd7_oyltf_0EIYbQ9r_yNfocNLgV_1OlU9NVdlrGIdZgvTcmKP8NOJAFQM&_nc_zt=23&_nc_ht=scontent.fcai19-12.fna&_nc_gid=EEGzKK4rYiDrvjaUTBE1VA&_nc_ss=7b3a8&oh=00_AQU5EeItU_RPDo6nv24ZTknvqyvxhOiqx4_lcsgZ6PTygw&oe=6B2B78E3" alt="شعار مطعم الأصدقاء">
+    <h1 class="name">مطعم الأصدقاء</h1>
+    <span class="subtitle">للكشري والكريبات والسندوتشات</span>
+  </header>
+
+  <main class="body" id="menu">
+    <h2 class="section-title">قائمة الطعام</h2>
+    <p class="price-note">
+      للأسعار والعروض اتصل بنا على
+      <a href="tel:01023124454">01023124454</a>
+      أو كلمنا على واتساب
+    </p>
+
+    <section class="category" id="crepes">
+      <h3 class="category-title">الكريب</h3>
+      <div class="box">
+        <div class="cont">
+          <img src="https://images.deliveryhero.io/image/talabat/Menuitems/strips_6371044462190_637509397402787803.jpg" alt="كريب كرانشي" loading="lazy">
+          <span class="item-title">كريب كرانشي</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://xyzrestaurants.com/wp-content/uploads/2026/05/47.jpg" alt="كريب كفتة" loading="lazy">
+          <span class="item-title">كريب كفتة</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://xyzrestaurants.com/wp-content/uploads/2026/05/47.jpg" alt="كريب مشكل لحوم" loading="lazy">
+          <span class="item-title">كريب مشكل لحوم</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://img.ananinja.com/media/ninja-catalog-42/restaurants/tzqpn0s703rw6j98clcznsx1cpui/%D9%83%D8%B1%D9%8A%D8%A8%20%D9%85%D9%83%D8%B3%20%D8%AF%D8%AC%D8%A7%D8%AC).png?w=1080&q=75" alt="كريب مشكل فراخ" loading="lazy">
+          <span class="item-title">كريب مشكل فراخ</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://hero-food.com/public/uploads/all/5KYOZKBk2EhwVJ6YUP0rFcjeOJbr7Yb2UZw28COb.jpg" alt="كريب برجر" loading="lazy">
+          <span class="item-title">كريب برجر</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://s3-eu-west-1.amazonaws.com/elmenusv5-stg/Normal/96d32bc4-9c2b-49a0-b374-35356b750353.jpg" alt="كريب بانيه" loading="lazy">
+          <span class="item-title">كريب بانيه</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="category" id="sandwiches">
+      <h3 class="category-title">السندوتشات</h3>
+      <div class="box">
+        <div class="cont">
+          <img src="https://xyzrestaurants.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-06-18-at-3.10.14-PM.jpeg" alt="سندوتش كفتة" loading="lazy">
+          <span class="item-title">ساندوتش كفتة</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYKRrYN6h_iNVNimdH5MUzvyPpsK59H3ZO-l25TS9lYHzUDxTCL0tHYX1P&s=10" alt="سندوتش برجر" loading="lazy">
+          <span class="item-title">ساندوتش برجر</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT60JYxdm7WV8mD020hAJVFWYFeh0Q7mkpsG5PfZoXpmA9Fh_BOwFtAa7_R&s=10" alt="سندوتش ستريبس" loading="lazy">
+          <span class="item-title">ساندوتش ستريبس</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://bmzag.com/cdn/shop/files/e753bd02-cf8e-4b4e-adbd-93e95ff27865.jpg?v=1743868697" alt="ساندوتش بانيه" loading="lazy">
+          <span class="item-title">ساندوتش بانيه</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="category" id="koshary">
+      <h3 class="category-title">الكشري</h3>
+      <div class="box">
+        <div class="cont">
+          <img src="https://cdn.alweb.com/thumbs/egyptencyclopedia/article/fit710x532/%D8%A7%D8%B9%D8%B1%D9%81-%D8%A3%D9%83%D8%AB%D8%B1-%D8%B9%D9%86-%D8%A7%D9%84%D9%83%D8%B4%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D8%B7%D8%A8%D9%82-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%85%D9%88%D8%B7%D9%86%D9%8A.jpg" alt="طبق كشري صغير" loading="lazy">
+          <span class="item-title">طبق كشري صغير</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://cdn.mafrservices.com/pim-content/EGY/media/product/648169/1762779306/648169_main.jpg?im=Resize=376" alt="طبق كشري متوسط" loading="lazy">
+          <span class="item-title">طبق كشري متوسط</span>
+        </div>
+
+        <div class="cont">
+          <img src="https://media.gemini.media/img/large/2015/4/29/2015_4_29_11_19_48_237.jpg" alt="طبق كشري كبير" loading="lazy">
+          <span class="item-title">طبق كشري كبير</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="follow">
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-label">📞 أرقام التواصل</div>
+        <a href="tel:01023124454" class="contact-value">01023124454</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">💬 واتساب</div>
+        <a href="https://wa.me/201023124454" target="_blank" rel="noopener" class="contact-value">01023124454</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">📱 فودافون كاش</div>
+        <span class="contact-value">01023124454</span>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">💳 إنستاباي</div>
+        <span class="contact-value">01023124454</span>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">🕘 مواعيد العمل</div>
+        <div class="contact-text">
+          من السبت إلى الخميس<br>
+          من الساعة 9 صباحًا إلى 1 صباحًا<br>
+          الجمعة: مغلق
+        </div>
+      </div>
+    </div>
+
+    <div class="manager-badge">تحت إدارة إسلام نبيل</div>
+
+    <span class="credit">
+      جميع الحقوق محفوظة © تم إنشاء هذا الموقع بواسطة
+      <a style="text-decoration: none;" href="https://www.facebook.com/alaa.mohamed.936609" target="_blank" rel="noopener">
+        <span style="color: rgb(255, 0, 0); font-weight: bold;">Alaa</span>
+        <span style="color: rgb(65, 65, 253); font-weight: bold;">Mohamed</span>
+      </a>
+    </span>
+  </footer>
+
+  <script>
+    // لو أي صورة ماتحملتش (لينك بايظ أو منتهي) بنعرض بديل شكله حلو بدل الصورة المكسورة
+    (function () {
+      var fallback = "data:image/svg+xml;utf8," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='280' height='215'>" +
+        "<rect width='100%' height='100%' fill='#222'/>" +
+        "<text x='50%' y='50%' font-size='64' text-anchor='middle' dominant-baseline='middle'>🍽️</text>" +
+        "</svg>"
+      );
+      function applyFallback(img) {
+        if (img.dataset.failed) return;
+        img.dataset.failed = "1";
+        img.src = fallback;
+      }
+      document.querySelectorAll(".cont img, .header img").forEach(function (img) {
+        img.addEventListener("error", function () { applyFallback(img); });
+      });
+    })();
+  </script>
+</body>
+</html>
